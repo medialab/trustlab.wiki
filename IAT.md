@@ -130,3 +130,8 @@ It should be run next to a folder named `exports_iat`, where it will output thre
 There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/refact/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
 
 The README file in the application directory should explain how to start developing on it.
+
+# FAQ
+
+### IAT screen is empty, expect for the background color. Console logs error "cannot read property length of undefined". 
+If Trustlab is in production environment, try regenerating static files using `otree collectstatic` and refresh the page.
