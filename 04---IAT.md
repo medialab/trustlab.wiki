@@ -1,6 +1,3 @@
-IAT
-===
-
 ## Synopsis
 The `iat` application is an instance of the [Implicit Association test](https://implicit.harvard.edu/implicit/education.html). In Trustlab, it runs as part of a wider experiment, that comes in four (previously, eight) "treatments".
 
