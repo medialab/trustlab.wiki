@@ -9,9 +9,9 @@ Throughout the platform (in IAT models, in the configuration files...), those tr
 
 - Last character (A1**a** — either **a** or **b**) used to determine a way of shuffling the IAT trials. **It is now deprecated** and the code base will be (or already is) updated accordingly.
 
-### Why is the last character deprecated?
-
-Because Trustlab's IAT started with a weighted way to shuffle/configure trials, but it is now random and done on the fly. This means whatever the order given as parameter to IAT.js, you'll get a randomization of the displayed result.
+> ### Why is the last character deprecated?
+>
+> Because Trustlab's IAT started with a weighted way to shuffle/configure trials, but it is now random and done on the fly. > This means whatever the order given as parameter to IAT.js, you'll get a randomization of the displayed result.
 
 # Technical breakdown
 
@@ -127,7 +127,7 @@ It should be run next to a folder named `exports_iat`, where it will output thre
 
 **From Trustlab v3.0.0 onwards**, launch the desktop application matching your platform (Mac, Windows, Linux), located in `_bin/iat_exporter/dist/`. Follow the instructions it gives you, then download one by one the sequences of three files it will generate.
 
-There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/refact/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
+> There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/refact/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
 
 The README file in the application directory should explain how to start developing on it.
 
