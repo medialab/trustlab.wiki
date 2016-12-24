@@ -1,7 +1,7 @@
 # Table of contents
 - [Synopsis](#synopsis)
 - [Technical breakdown](#technical-breakdown)
-- [Internationalization](#Internationalization)
+- [Internationalization](#internationalization)
 - [FAQ](#faq)
 
 # Synopsis
