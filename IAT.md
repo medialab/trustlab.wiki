@@ -1,3 +1,9 @@
+# Table of contents
+- [Synopsis](#synopsis)
+- [Technical breakdown](#technical-breakdown)
+- [Internationalization](#Internationalization)
+- [FAQ](#faq)
+
 # Synopsis
 The `iat` application is an instance of the [Implicit Association test](https://implicit.harvard.edu/implicit/education.html). In Trustlab, it runs as part of a wider experiment, that comes in four (previously, eight) "treatments".
 
@@ -130,6 +136,19 @@ It should be run next to a folder named `exports_iat`, where it will output thre
 > There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/refact/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
 
 The README file in the application directory should explain how to start developing on it.
+
+# Internationalization
+
+Another caveat of this IAT implementation that deserve a refactoring in the future is internationalization (a.k.a. **i18n**). It is mainly due to the usage of JavaScript and JSON files fixtures.
+Several existing solutions have been considered; some baked into [Django](https://docs.djangoproject.com/fr/1.10/topics/i18n/translation/), some [independent](http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/json2po.html), but none of them have provided the panacea we were looking for. 
+
+We ended up with a _hackish_ solution in order to deploy in time.
+
+The template `iat/templates/iat/TranslationWords.html` solely exists for this purpose. It's a "_Rosetta Stone_" for translating the IAT. All translatable content used within the IAT single-page app lies in it. 
+If your examine it closely, you'll notice the first four lines are the instructions used within the message screens.
+Below them, you'll find neatly ordered rows of trial words (separated by dash lines — very convenient when dealing with a language you can't decipher).
+
+To add a new language, open up the JSON files, and in the `pauses.message` and `trials.<character>.displayed.left`/`trials.<character>.displayed.right`/`trials.<character>.displayed.showing` members, add new keys named after the locale, filled with the relevant translations.
 
 # FAQ
 
