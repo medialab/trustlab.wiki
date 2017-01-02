@@ -52,7 +52,7 @@ IAT.js randomizes two things:
 IAT.js ensures in the process that:
 
 - **You get logical pairs of trials sets**, following one after the other (i.e. if you encounter "Trustworthy or Media" VS "Untrustworthy" it _will_ be followed by its opposite, "Trustworthy" VS "Untrustworthy or Media", not by another one).
-- **You always get "message screens" and test trials in order** ("Trustworthy VS Untrustworthy", "Component VS Incompetent", "Honest VS Dihonest") at the very beginning of the series of related tests. This means you'll always start the IAT with "Trustworthy VS Untrustworthy", then have 6 randomized series built with "Trustworthy/Untrustworthy", then you'll get "Component VS Incompetent", etc...
+- **You always get "message screens" and test trials in order** ("Trustworthy VS Untrustworthy", "Component VS Incompetent", "Honest VS Dihonest") at the very beginning of the series of related tests. This means you'll always start the IAT with a bi-words screen (e.g. "Trustworthy VS Untrustworthy"), then have randomized series built with those words, then another bi-words, etc...
 
 ### Storing and restoring data to the analysts
 
