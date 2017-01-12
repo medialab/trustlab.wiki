@@ -2,7 +2,7 @@
 - [Synopsis](#synopsis)
 - [Scripts](#scripts)
   - [Preliminary](https://github.com/medialab/trustlab/wiki/_new#preliminary-import-to-discriminate-payoff_groups)
-  - [All completes from `timer_start` app](https://github.com/medialab/trustlab/wiki/_new#preliminary-import-to-discriminate-payoff_groups)
+  - [All completes from `redirect_speedsters` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-redirect_speedsters)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
@@ -28,10 +28,10 @@ last_app = 'redirect_completes'
 speedsters_app = 'redirect_speedsters'
 ```
 
-### Return all _completes_ from `timer_start`
+### Return all _completes_ from `redirect_speedsters`
 Django ORM:
 ```python
-from timer_start import models as TimerStartModels
+from redirect_speedsters import models as RedirectSpeedstersModels
 
 try:
     RedirectSpeedstersModels.Player.objects.filter(
