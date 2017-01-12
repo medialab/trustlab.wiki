@@ -133,7 +133,7 @@ It should be run next to a folder named `exports_iat`, where it will output thre
 
 **From Trustlab v3.0.0 onwards**, launch the desktop application matching your platform (Mac, Windows, Linux), located in `_bin/iat_exporter/dist/`. Follow the instructions it gives you, then download one by one the sequences of three files it will generate.
 
-> There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/refact/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
+> There was an in-between attempt at [another desktop application](https://github.com/medialab/iat-data-exporter) that automate all of this for the analyst (downloading the CSV directly from Heroku, processing it, zipping and handing over the results. **It is deprecated**. From version 2 to 3, changes were made directly on the IAT application, so that the results to process would require an app, way simpler, located in this [repo](https://github.com/medialab/trustlab/tree/master/_bin/iat_exporter). The continuing improvement on this issues with IAT aims at reducing maintenance and server cost.
 
 The README file in the application directory should explain how to start developing on it.
 
@@ -153,4 +153,4 @@ To add a new language, open up the JSON files, and in the `pauses.message` and `
 # FAQ
 
 ### IAT screen is empty, expect for the background color. Console logs error "cannot read property length of undefined". 
-If Trustlab is in production environment, try regenerating static files using `otree collectstatic` and refresh the page.
+If Trustlab is in production environment, try regenerating static files using `otree exportstatic` and refresh the page.
