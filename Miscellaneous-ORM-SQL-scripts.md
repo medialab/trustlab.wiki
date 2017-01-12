@@ -195,3 +195,247 @@ INNER JOIN "redirect_completes_subsession" ON ("redirect_completes_player"."subs
 WHERE ("redirect_completes_player"."session_id" IN (1, 2, 4, 5, 6)
        AND "otree_participant"."_current_app_name" = redirect_completes)
 ```
+
+### Return all _completes_ from `timer_start`
+
+Django ORM:
+```python
+from timer_start import models as TimerStartModels
+
+try:
+    TimerStartModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'epoch', 'payoff',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "timer_start_player"."id_in_group",
+       "timer_start_player"."epoch",
+       "timer_start_player"."payoff",
+       "timer_start_group"."id_in_subsession",
+       "timer_start_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "timer_start_player"
+INNER JOIN "otree_session" ON ("timer_start_player"."session_id" = "otree_session"."id")
+INNER JOIN "otree_participant" ON ("timer_start_player"."participant_id" = "otree_participant"."id")
+LEFT OUTER JOIN "timer_start_group" ON ("timer_start_player"."group_id" = "timer_start_group"."id")
+INNER JOIN "timer_start_subsession" ON ("timer_start_player"."subsession_id" = "timer_start_subsession"."id")
+WHERE ("timer_start_player"."session_id" IN (1, 2, 4, 5, 6)
+       AND "otree_participant"."_current_app_name" = redirect_completes)
+```
+
+### Return all _completes_ from `timer_stop`
+
+Django ORM:
+```python
+from timer_stop import models as TimerStopModels
+
+try:
+    TimerStopModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'epoch', 
+        'global_time_in_seconds', 'payoff',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "timer_stop_player"."id_in_group",
+       "timer_stop_player"."epoch",
+       "timer_stop_player"."global_time_in_seconds",
+       "timer_stop_player"."payoff",
+       "timer_stop_group"."id_in_subsession",
+       "timer_stop_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "timer_stop_player"
+INNER JOIN "otree_session" ON ("timer_stop_player"."session_id" = "otree_session"."id")
+INNER JOIN "otree_participant" ON ("timer_stop_player"."participant_id" = "otree_participant"."id")
+LEFT OUTER JOIN "timer_stop_group" ON ("timer_stop_player"."group_id" = "timer_stop_group"."id")
+INNER JOIN "timer_stop_subsession" ON ("timer_stop_player"."subsession_id" = "timer_stop_subsession"."id")
+WHERE ("timer_stop_player"."session_id" IN (1, 2, 4, 5, 6)
+       AND "otree_participant"."_current_app_name" = redirect_completes)
+```
+
+### Return all _completes_ from `dictator`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
+
+### Return all _completes_ from `earnings`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
+
+### Return all _completes_ from `iat`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
+
+### Return all _completes_ from `public_goods`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
+
+### Return all _completes_ from `survey_i18n`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
+
+### Return all _completes_ from `trust`
+
+Django ORM:
+```python
+
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+
+```
