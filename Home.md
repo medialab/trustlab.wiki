@@ -1,4 +1,5 @@
 Welcome to the **Trustlab** wiki. 
 
 - [Settings and session configuration](https://github.com/medialab/trustlab/wiki/Settings-and-sessions-configuration)
+- [CLI commands](https://github.com/medialab/trustlab/wiki/CLI-Commands)
 - [IAT](https://github.com/medialab/trustlab/wiki/IAT)
