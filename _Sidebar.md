@@ -2,4 +2,6 @@
 
 02 - [CLI Commands](https://github.com/medialab/trustlab/wiki/CLI-Commands)
 
-0X - [IAT](https://github.com/medialab/trustlab/wiki/Settings-and-sessions-configuration)
+03 - [Animated simulations]()
+
+04 - [IAT](https://github.com/medialab/trustlab/wiki/Settings-and-sessions-configuration)
