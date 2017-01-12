@@ -123,13 +123,19 @@ You will obtain an SQL command close to the following:
 
 Once you get the data, you turn it into a CSV file (Heroku's dataclips do it automatically). You then parse the CSV file using one of the available tools.
 
-**In Trustlab v2.x.x and below**, use the Python-based, CLI script `iat_exporter.py` (available in the repo). Use it with **Python 3 only** (to avoid encoding issues) as follow:
+**In Trustlab v2.x.x and below**, use the Python-based, CLI script `old_iat_exporter.py` [(available in the repo)](https://github.com/medialab/trustlab/blob/master/_bin/old_iat_exporter.py). Either run the following command:
+
+```bash
+otree iatexport <csv_input_file>
+```
+
+Or use manually it with **Python 3 only** (to avoid encoding issues) as follow:
 
 ```bash
 python3 ./iat_exporter.py my_iat_results.csv
 ```
 
-It should be run next to a folder named `exports_iat`, where it will output three CSV files as expected by the analysts ('meta', 'results', 'errors').
+The folder named [`exports_iat`](https://github.com/medialab/trustlab/tree/master/exports_iat) will receive three CSV files as expected by the analysts ('meta', 'results', 'errors').
 
 **From Trustlab v3.0.0 onwards**, launch the desktop application matching your platform (Mac, Windows, Linux), located in `_bin/iat_exporter/dist/`. Follow the instructions it gives you, then download one by one the sequences of three files it will generate.
 
