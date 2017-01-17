@@ -7,6 +7,8 @@
   - [All completes from  `timer_start` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_start)
   - [All completes from  `timer_stop` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_stop)
   - [All completes from  `dictator` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-dictator)
+  - [All completes from `earnings` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-earnings)
+  - [All completes from `iat` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-iat)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
@@ -464,24 +466,199 @@ WHERE ("dictator_player"."session_id" IN (1, 2, 4, 5, 6)
 
 Django ORM:
 ```python
+from earnings import models as EarningsModels
 
+try:
+    EarningsModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'donation',
+        'calculation_from_game', 
+        'calculation_from_role',
+        'calculation_from_matched_player_id',
+        'trust_game_player_a_transfer',
+        'trust_game_player_b_transfer',
+        'pg_joint_sum',
+        'pg_player_a_transfer',
+        'pg_player_b_transfer',
+        'pg_player_c_transfer',
+        'pg_player_d_transfer',
+        'dictator_player_a_transfer',
+        'dictator_player_a_remaining',
+        'dictator_base_money', 'payoff',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
 ```
 
 SQL (don't forget to adapt values for `"session_id"`!):
 ```SQL
-
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "earnings_player"."id_in_group",
+       "earnings_player"."donation",
+       "earnings_player"."calculation_from_game",
+       "earnings_player"."calculation_from_role",
+       "earnings_player"."calculation_from_matched_player_id",
+       "earnings_player"."trust_game_player_a_transfer",
+       "earnings_player"."trust_game_player_b_transfer",
+       "earnings_player"."pg_joint_sum",
+       "earnings_player"."pg_player_a_transfer",
+       "earnings_player"."pg_player_b_transfer",
+       "earnings_player"."pg_player_c_transfer",
+       "earnings_player"."pg_player_d_transfer",
+       "earnings_player"."dictator_player_a_transfer",
+       "earnings_player"."dictator_player_a_remaining",
+       "earnings_player"."dictator_base_money",
+       "earnings_player"."payoff",
+       "earnings_group"."id_in_subsession",
+       "earnings_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "earnings_player"
+INNER JOIN "otree_session" ON ("earnings_player"."session_id" = "otree_session"."id")
+INNER JOIN "otree_participant" ON ("earnings_player"."participant_id" = "otree_participant"."id")
+LEFT OUTER JOIN "earnings_group" ON ("earnings_player"."group_id" = "earnings_group"."id")
+INNER JOIN "earnings_subsession" ON ("earnings_player"."subsession_id" = "earnings_subsession"."id")
+WHERE ("earnings_player"."session_id" IN (1, 2, 4, 5, 6)
+       AND "otree_participant"."_current_app_name" = redirect_completes)
 ```
 
 ### Return all _completes_ from `iat`
 
 Django ORM:
 ```python
+from iat import models as IatModels
 
+try:
+    IatModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'iat_successes',  
+        'iat_failures', 'iat_meta', 'payoff',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
 ```
 
 SQL (don't forget to adapt values for `"session_id"`!):
 ```SQL
-
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "iat_player"."id_in_group",
+       "iat_player"."iat_successes",
+       "iat_player"."iat_failures",
+       "iat_player"."iat_meta",
+       "iat_player"."payoff",
+       "iat_group"."id_in_subsession",
+       "iat_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "iat_player"
+INNER JOIN "otree_session" ON ("iat_player"."session_id" = "otree_session"."id")
+INNER JOIN "otree_participant" ON ("iat_player"."participant_id" = "otree_participant"."id")
+LEFT OUTER JOIN "iat_group" ON ("iat_player"."group_id" = "iat_group"."id")
+INNER JOIN "iat_subsession" ON ("iat_player"."subsession_id" = "iat_subsession"."id")
+WHERE ("iat_player"."session_id" IN (1, 2, 3, 4, 5, 6)
+       AND "otree_participant"."_current_app_name" = redirect_completes)
 ```
 
 ### Return all _completes_ from `public_goods`
