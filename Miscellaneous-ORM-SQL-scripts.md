@@ -4,9 +4,9 @@
   - [Preliminary](https://github.com/medialab/trustlab/wiki/_new#preliminary-import-to-discriminate-payoff_groups)
   - [All completes from `redirect_speedsters` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-redirect_speedsters)
   - [All completes from  `redirect_completes` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-redirect_completes)
- - [All completes from  `timer_start` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_start)
- - [All completes from  `timer_stop` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_stop)
-- [All completes from  `dictator` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-dictator)
+  - [All completes from  `timer_start` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_start)
+  - [All completes from  `timer_stop` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-timer_stop)
+  - [All completes from  `dictator` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts/_edit#return-all-completes-from-dictator)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
