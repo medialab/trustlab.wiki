@@ -11,6 +11,7 @@
   - [All completes from  `iat` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-iat)
   - [All completes from  `public_goods` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-public_goods)
   - [All completes from  `survey_i18n` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-survey_i18n)
+  - [All completes from  `trust` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-trust)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
@@ -984,10 +985,104 @@ WHERE ("otree_participant"."_current_app_name" = redirect_completes
 
 Django ORM:
 ```python
+from trust import models as TrustModels
 
+try:
+    TrustModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'sent_amount',
+        'sent_back_amount_0',
+        'sent_back_amount_1',
+        'sent_back_amount_2',
+        'sent_back_amount_3',
+        'sent_back_amount_4',
+        'sent_back_amount_5',
+        'sent_back_amount_6',
+        'sent_back_amount_7',
+        'sent_back_amount_8',
+        'sent_back_amount_9',
+        'sent_back_amount_10',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
 ```
 
 SQL (don't forget to adapt values for `"session_id"`!):
 ```SQL
-
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "trust_player"."id_in_group",
+       "trust_player"."sent_amount",
+       "trust_player"."sent_back_amount_0",
+       "trust_player"."sent_back_amount_1",
+       "trust_player"."sent_back_amount_2",
+       "trust_player"."sent_back_amount_3",
+       "trust_player"."sent_back_amount_4",
+       "trust_player"."sent_back_amount_5",
+       "trust_player"."sent_back_amount_6",
+       "trust_player"."sent_back_amount_7",
+       "trust_player"."sent_back_amount_8",
+       "trust_player"."sent_back_amount_9",
+       "trust_player"."sent_back_amount_10",
+       "trust_group"."id_in_subsession",
+       "trust_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "trust_player"
+INNER JOIN "otree_participant" ON ("trust_player"."participant_id" = "otree_participant"."id")
+INNER JOIN "otree_session" ON ("trust_player"."session_id" = "otree_session"."id")
+LEFT OUTER JOIN "trust_group" ON ("trust_player"."group_id" = "trust_group"."id")
+INNER JOIN "trust_subsession" ON ("trust_player"."subsession_id" = "trust_subsession"."id")
+WHERE ("otree_participant"."_current_app_name" = redirect_completes
+       AND "trust_player"."session_id" IN (1, 2, 4, 5, 6))
 ```
