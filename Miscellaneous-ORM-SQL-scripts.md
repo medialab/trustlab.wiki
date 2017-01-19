@@ -665,12 +665,106 @@ WHERE ("iat_player"."session_id" IN (1, 2, 3, 4, 5, 6)
 
 Django ORM:
 ```python
+from public_goods import models as PublicGoodsModels
 
+try:
+    PublicGoodsModels.Player.objects.filter(
+        session__id__in=sessions_ids,
+        participant___current_app_name=last_app
+    ).select_related(
+        'participant', 'group', 'subsession', 'session'
+    ).values(
+        'participant__id_in_session', 
+        'participant__code', 
+        'participant__label', 
+        'participant___is_bot', 
+        'participant___index_in_pages', 
+        'participant___max_page_index', 
+        'participant___current_app_name', 
+        'participant___round_number', 
+        'participant___current_page_name', 
+        'participant__ip_address', 
+        'participant__time_started', 
+        'participant__exclude_from_data_analysis', 
+        'participant__visited', 
+        'participant__mturk_worker_id', 
+        'participant__mturk_assignment_id', 
+        'id_in_group', 'contribution',
+        'contribution_back_0',
+        'contribution_back_1',
+        'contribution_back_2',
+        'contribution_back_3',
+        'contribution_back_4',
+        'contribution_back_5',
+        'contribution_back_6',
+        'contribution_back_7',
+        'contribution_back_8',
+        'contribution_back_9',
+        'contribution_back_10',
+        'group__id_in_subsession',
+        'subsession__round_number',
+        'session__code',
+        'session__label',
+        'session__experimenter_name',
+        'session__time_scheduled',
+        'session__time_started',
+        'session__mturk_HITId',
+        'session__mturk_HITGroupId',
+        'session__comment',
+        'session__is_demo'
+    )
+except Exception as e:
+    print(e)
 ```
 
 SQL (don't forget to adapt values for `"session_id"`!):
 ```SQL
-
+SELECT "otree_participant"."id_in_session",
+       "otree_participant"."code",
+       "otree_participant"."label",
+       "otree_participant"."_is_bot",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."ip_address",
+       "otree_participant"."time_started",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."visited",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."mturk_assignment_id",
+       "public_goods_player"."id_in_group",
+       "public_goods_player"."contribution",
+       "public_goods_player"."contribution_back_0",
+       "public_goods_player"."contribution_back_1",
+       "public_goods_player"."contribution_back_2",
+       "public_goods_player"."contribution_back_3",
+       "public_goods_player"."contribution_back_4",
+       "public_goods_player"."contribution_back_5",
+       "public_goods_player"."contribution_back_6",
+       "public_goods_player"."contribution_back_7",
+       "public_goods_player"."contribution_back_8",
+       "public_goods_player"."contribution_back_9",
+       "public_goods_player"."contribution_back_10",
+       "public_goods_group"."id_in_subsession",
+       "public_goods_subsession"."round_number",
+       "otree_session"."code",
+       "otree_session"."label",
+       "otree_session"."experimenter_name",
+       "otree_session"."time_scheduled",
+       "otree_session"."time_started",
+       "otree_session"."mturk_HITId",
+       "otree_session"."mturk_HITGroupId",
+       "otree_session"."comment",
+       "otree_session"."is_demo"
+FROM "public_goods_player"
+INNER JOIN "otree_participant" ON ("public_goods_player"."participant_id" = "otree_participant"."id")
+INNER JOIN "otree_session" ON ("public_goods_player"."session_id" = "otree_session"."id")
+LEFT OUTER JOIN "public_goods_group" ON ("public_goods_player"."group_id" = "public_goods_group"."id")
+INNER JOIN "public_goods_subsession" ON ("public_goods_player"."subsession_id" = "public_goods_subsession"."id")
+WHERE ("otree_participant"."_current_app_name" = redirect_completes
+       AND "public_goods_player"."session_id" IN (1, 2, 4, 5, 6))
 ```
 
 ### Return all _completes_ from `survey_i18n`
