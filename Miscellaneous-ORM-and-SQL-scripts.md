@@ -13,6 +13,7 @@
   - [All completes from  `survey_i18n` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-survey_i18n)
   - [All completes from  `trust` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-trust)
   - [All incompletes](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-incompletes)
+  - [All speedsters](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-speedsters)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
@@ -1099,7 +1100,7 @@ IntroductionModels.Player.objects.filter(
 ).select_related(
     'participant'
 ).exclude(
-    participant___current_app_name='redirect_completes'
+    participant___current_app_name=last_app
 )
 ```
 
@@ -1147,4 +1148,34 @@ INNER JOIN "otree_participant" ON ("introduction_player"."participant_id" = "otr
 WHERE ("introduction_player"."session_id" IN (1, 2, 3, 4)
        AND NOT ("otree_participant"."_current_app_name" = redirect_completes
                 AND "otree_participant"."_current_app_name" IS NOT NULL))
+```
+
+### Return all _speedsters_
+
+Django ORM:
+```python
+from introduction import models as IntroductionModels
+
+IntroductionModels.Player.objects.filter(
+    session__id__in=sessions_ids, 
+    participant___current_app_name=speedsters_app
+)
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+SELECT "introduction_player"."id",
+       "introduction_player"."id_in_group",
+       "introduction_player"."payoff",
+       "introduction_player"."participant_id",
+       "introduction_player"."session_id",
+       "introduction_player"."round_number",
+       "introduction_player"."_group_by_arrival_time_arrived",
+       "introduction_player"."_group_by_arrival_time_grouped",
+       "introduction_player"."subsession_id",
+       "introduction_player"."group_id"
+FROM "introduction_player"
+INNER JOIN "otree_participant" ON ("introduction_player"."participant_id" = "otree_participant"."id")
+WHERE ("otree_participant"."_current_app_name" = redirect_speedsters
+       AND "introduction_player"."session_id" IN (1, 2, 3, 4))
 ```
