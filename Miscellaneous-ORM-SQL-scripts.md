@@ -12,6 +12,7 @@
   - [All completes from  `public_goods` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-public_goods)
   - [All completes from  `survey_i18n` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-survey_i18n)
   - [All completes from  `trust` app](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-completes-from-trust)
+  - [All incompletes](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts#return-all-incompletes)
 
 # Synopsis
 It is possible to get thorough data sets in the form of CSV files in the oTree admin panel. Although powerful, this feature is sometimes too coarse-grained. During our experiments, we often wanted to obtain finer-grained data sets.
@@ -1085,4 +1086,65 @@ LEFT OUTER JOIN "trust_group" ON ("trust_player"."group_id" = "trust_group"."id"
 INNER JOIN "trust_subsession" ON ("trust_player"."subsession_id" = "trust_subsession"."id")
 WHERE ("otree_participant"."_current_app_name" = redirect_completes
        AND "trust_player"."session_id" IN (1, 2, 4, 5, 6))
+```
+
+### Return all _incompletes_
+
+Django ORM:
+```python
+from introduction import models as IntroductionModels
+
+IntroductionModels.Player.objects.filter(
+    session__id__in=sessions_ids
+).select_related(
+    'participant'
+).exclude(
+    participant___current_app_name='redirect_completes'
+)
+```
+
+SQL (don't forget to adapt values for `"session_id"`!):
+```SQL
+SELECT "introduction_player"."id",
+       "introduction_player"."id_in_group",
+       "introduction_player"."payoff",
+       "introduction_player"."participant_id",
+       "introduction_player"."session_id",
+       "introduction_player"."round_number",
+       "introduction_player"."_group_by_arrival_time_arrived",
+       "introduction_player"."_group_by_arrival_time_grouped",
+       "introduction_player"."subsession_id",
+       "introduction_player"."group_id",
+       "otree_participant"."id",
+       "otree_participant"."session_id",
+       "otree_participant"."vars",
+       "otree_participant"."label",
+       "otree_participant"."id_in_session",
+       "otree_participant"."exclude_from_data_analysis",
+       "otree_participant"."time_started",
+       "otree_participant"."mturk_assignment_id",
+       "otree_participant"."mturk_worker_id",
+       "otree_participant"."start_order",
+       "otree_participant"."_index_in_subsessions",
+       "otree_participant"."_index_in_pages",
+       "otree_participant"."_waiting_for_ids",
+       "otree_participant"."code",
+       "otree_participant"."last_request_succeeded",
+       "otree_participant"."visited",
+       "otree_participant"."ip_address",
+       "otree_participant"."_last_page_timestamp",
+       "otree_participant"."_last_request_timestamp",
+       "otree_participant"."is_on_wait_page",
+       "otree_participant"."_current_page_name",
+       "otree_participant"."_current_app_name",
+       "otree_participant"."_round_number",
+       "otree_participant"."_current_form_page_url",
+       "otree_participant"."_max_page_index",
+       "otree_participant"."_browser_bot_finished",
+       "otree_participant"."_is_bot"
+FROM "introduction_player"
+INNER JOIN "otree_participant" ON ("introduction_player"."participant_id" = "otree_participant"."id")
+WHERE ("introduction_player"."session_id" IN (1, 2, 3, 4)
+       AND NOT ("otree_participant"."_current_app_name" = redirect_completes
+                AND "otree_participant"."_current_app_name" IS NOT NULL))
 ```
