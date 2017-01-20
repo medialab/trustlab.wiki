@@ -6,4 +6,4 @@
 
 04 - [IAT](https://github.com/medialab/trustlab/wiki/Settings-and-sessions-configuration)
 
-05 - [Miscellaneous ORM/SQL scripts](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-SQL-scripts)
+05 - [Miscellaneous ORM/SQL scripts](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-and-SQL-scripts)
