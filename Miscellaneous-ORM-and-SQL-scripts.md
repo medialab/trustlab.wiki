@@ -119,7 +119,7 @@ INNER JOIN "otree_participant" ON ("redirect_speedsters_player"."participant_id"
 LEFT OUTER JOIN "redirect_speedsters_group" ON ("redirect_speedsters_player"."group_id" = "redirect_speedsters_group"."id")
 INNER JOIN "redirect_speedsters_subsession" ON ("redirect_speedsters_player"."subsession_id" = "redirect_speedsters_subsession"."id")
 WHERE ("redirect_speedsters_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `redirect_completes`
@@ -203,7 +203,7 @@ INNER JOIN "otree_participant" ON ("redirect_completes_player"."participant_id" 
 LEFT OUTER JOIN "redirect_completes_group" ON ("redirect_completes_player"."group_id" = "redirect_completes_group"."id")
 INNER JOIN "redirect_completes_subsession" ON ("redirect_completes_player"."subsession_id" = "redirect_completes_subsession"."id")
 WHERE ("redirect_completes_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `timer_start`
@@ -288,7 +288,7 @@ INNER JOIN "otree_participant" ON ("timer_start_player"."participant_id" = "otre
 LEFT OUTER JOIN "timer_start_group" ON ("timer_start_player"."group_id" = "timer_start_group"."id")
 INNER JOIN "timer_start_subsession" ON ("timer_start_player"."subsession_id" = "timer_start_subsession"."id")
 WHERE ("timer_start_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `timer_stop`
@@ -375,7 +375,7 @@ INNER JOIN "otree_participant" ON ("timer_stop_player"."participant_id" = "otree
 LEFT OUTER JOIN "timer_stop_group" ON ("timer_stop_player"."group_id" = "timer_stop_group"."id")
 INNER JOIN "timer_stop_subsession" ON ("timer_stop_player"."subsession_id" = "timer_stop_subsession"."id")
 WHERE ("timer_stop_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `dictator`
@@ -464,7 +464,7 @@ INNER JOIN "otree_participant" ON ("dictator_player"."participant_id" = "otree_p
 LEFT OUTER JOIN "dictator_group" ON ("dictator_player"."group_id" = "dictator_group"."id")
 INNER JOIN "dictator_subsession" ON ("dictator_player"."subsession_id" = "dictator_subsession"."id")
 WHERE ("dictator_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `earnings`
@@ -575,7 +575,7 @@ INNER JOIN "otree_participant" ON ("earnings_player"."participant_id" = "otree_p
 LEFT OUTER JOIN "earnings_group" ON ("earnings_player"."group_id" = "earnings_group"."id")
 INNER JOIN "earnings_subsession" ON ("earnings_player"."subsession_id" = "earnings_subsession"."id")
 WHERE ("earnings_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `iat`
@@ -663,7 +663,7 @@ INNER JOIN "otree_participant" ON ("iat_player"."participant_id" = "otree_partic
 LEFT OUTER JOIN "iat_group" ON ("iat_player"."group_id" = "iat_group"."id")
 INNER JOIN "iat_subsession" ON ("iat_player"."subsession_id" = "iat_subsession"."id")
 WHERE ("iat_player"."session_id" IN (1, 2, 3, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = redirect_completes)
+       AND "otree_participant"."_current_app_name" = 'redirect_completes')
 ```
 
 ### Return all _completes_ from `public_goods`
@@ -768,7 +768,7 @@ INNER JOIN "otree_participant" ON ("public_goods_player"."participant_id" = "otr
 INNER JOIN "otree_session" ON ("public_goods_player"."session_id" = "otree_session"."id")
 LEFT OUTER JOIN "public_goods_group" ON ("public_goods_player"."group_id" = "public_goods_group"."id")
 INNER JOIN "public_goods_subsession" ON ("public_goods_player"."subsession_id" = "public_goods_subsession"."id")
-WHERE ("otree_participant"."_current_app_name" = redirect_completes
+WHERE ("otree_participant"."_current_app_name" = 'redirect_completes'
        AND "public_goods_player"."session_id" IN (1, 2, 4, 5, 6))
 ```
 
@@ -979,7 +979,7 @@ INNER JOIN "otree_participant" ON ("survey_i18n_player"."participant_id" = "otre
 INNER JOIN "otree_session" ON ("survey_i18n_player"."session_id" = "otree_session"."id")
 LEFT OUTER JOIN "survey_i18n_group" ON ("survey_i18n_player"."group_id" = "survey_i18n_group"."id")
 INNER JOIN "survey_i18n_subsession" ON ("survey_i18n_player"."subsession_id" = "survey_i18n_subsession"."id")
-WHERE ("otree_participant"."_current_app_name" = redirect_completes
+WHERE ("otree_participant"."_current_app_name" = 'redirect_completes'
        AND "survey_i18n_player"."session_id" IN (1, 2, 4, 5, 6))
 ```
 
@@ -1085,7 +1085,7 @@ INNER JOIN "otree_participant" ON ("trust_player"."participant_id" = "otree_part
 INNER JOIN "otree_session" ON ("trust_player"."session_id" = "otree_session"."id")
 LEFT OUTER JOIN "trust_group" ON ("trust_player"."group_id" = "trust_group"."id")
 INNER JOIN "trust_subsession" ON ("trust_player"."subsession_id" = "trust_subsession"."id")
-WHERE ("otree_participant"."_current_app_name" = redirect_completes
+WHERE ("otree_participant"."_current_app_name" = 'redirect_completes'
        AND "trust_player"."session_id" IN (1, 2, 4, 5, 6))
 ```
 
@@ -1146,7 +1146,7 @@ SELECT "introduction_player"."id",
 FROM "introduction_player"
 INNER JOIN "otree_participant" ON ("introduction_player"."participant_id" = "otree_participant"."id")
 WHERE ("introduction_player"."session_id" IN (1, 2, 3, 4)
-       AND NOT ("otree_participant"."_current_app_name" = redirect_completes
+       AND NOT ("otree_participant"."_current_app_name" = 'redirect_completes'
                 AND "otree_participant"."_current_app_name" IS NOT NULL))
 ```
 
