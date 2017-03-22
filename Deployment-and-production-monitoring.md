@@ -1,13 +1,20 @@
 # Table of contents
 
 - [Synopsis](#synopsis)
+- [Things to watch out for](#things-to-watch-out-for)
 - [Step-by-step deployment on Heroku](#step-by-step-deployment-on-heroku)
 - [Working with a panelist, and starting a field experiment](#working-with-a-panelist-and-starting-a-field-experiment)
-- [Things to watch out for](#things-to-watch-out-for)
 
 # Synopsis
 
 Trustlab has traditionally been deployed on [Heroku](https://www.heroku.com) server instances. This section explains the procedure and provides the "folk knowledge" gathered over the course of the first successful deployments.
+
+# Things to watch out for
+
+- **DO NOT, EVER, USE OTREE'S ADMIN PANEL _DATA_, _PAYMENTS_ AND _MONITOR_ ON A PRODUCTION SERVER!!**
+
+Because of the unusual amount of data processed by our field experiments, these pages, while trying to fetch them for display, will stale and crash the server. *You'll need to restart all dynos to free the memory*.
+Also, you basically never need to use them.
 
 # Step-by-step deployment on Heroku
 
@@ -65,10 +72,3 @@ When any of this happens, you need to:
 - go to your `rooms` pages, "close the room", effectively detaching the `session` from the `room`;
 - then create a new `session` in this `room`;
 - **update the dataclips** with the IDs of the new `sessions` in DB, if you use them for fetching filtered results, as explained [here](https://github.com/medialab/trustlab/wiki/Miscellaneous-ORM-and-SQL-scripts).
-
-# Things to watch out for
-
-- *DO NOT, EVER, USE OTREE'S ADMIN PANEL _DATA_, _PAYMENTS_ AND _MONITOR_ ON A PRODUCTION SERVER!!* 
-
-Because of the unusual amount of data processed by our field experiments, these pages, while trying to fetch them for display, will stale and crash the server. *You'll need to restart all dynos to free the memory*.
-Also, you basically never need to use them.
