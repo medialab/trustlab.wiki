@@ -42,6 +42,6 @@ As a reminder, `treatment` may be **A1**, **A2**, **B1** or **B2** — **A**s pa
 
 - `quota_redirects<_locale>` refers to dictionaries defined in the same file, storing URLs used in different redirection cases. 
   - `complete` is the final redirection, if everything went well; it is applied in app `redirect_completes`.
-  - `quota_full` was used in v2.x.x and below, when Trustlab managed socio-demographic quotas on its own; **it's deprecated*** and was applied by the **now deprecated app `quota`.
+  - `quota_full` was used in v2.x.x and below, when Trustlab managed socio-demographic quotas on its own; **it's deprecated** and was applied by the **now deprecated app `quota`**.
   - `speedster` is the redirection possibly applied in the `redirect_speedsters` app, used in conjunction with apps `timer_start` and `timer_stop`. The former will start a timer on the user's current progression, the latter will end it and store its value as an oTree `session var`. And `redirect_speedsters` will use this value and compare with the `speedsters_threshold` to decide whether to redirect out or let the user pass through.
   - `screen`, so far, has been unused...
