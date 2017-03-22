@@ -47,7 +47,7 @@ from redirect_speedsters import models as RedirectSpeedstersModels
 try:
     RedirectSpeedstersModels.Player.objects.filter(
         session__id__in=sessions_ids,
-        participant___current_app_name=last_app
+        participant___current_app_name=speedsters_app
     ).select_related(
         'participant', 'group', 'subsession', 'session'
     ).values(
@@ -119,7 +119,7 @@ INNER JOIN "otree_participant" ON ("redirect_speedsters_player"."participant_id"
 LEFT OUTER JOIN "redirect_speedsters_group" ON ("redirect_speedsters_player"."group_id" = "redirect_speedsters_group"."id")
 INNER JOIN "redirect_speedsters_subsession" ON ("redirect_speedsters_player"."subsession_id" = "redirect_speedsters_subsession"."id")
 WHERE ("redirect_speedsters_player"."session_id" IN (1, 2, 4, 5, 6)
-       AND "otree_participant"."_current_app_name" = 'redirect_completes')
+       AND "otree_participant"."_current_app_name" = 'redirect_speedsters')
 ```
 
 ### Return all _completes_ from `redirect_completes`
