@@ -5,19 +5,9 @@
 - [FAQ](#faq)
 
 # Synopsis
-The `iat` application is an instance of the [Implicit Association test](https://implicit.harvard.edu/implicit/education.html). In Trustlab, it runs as part of a wider experiment, that comes in four (previously, eight) "treatments".
+The `iat` application is an instance of the [Implicit Association test](https://implicit.harvard.edu/implicit/education.html). In Trustlab, it runs as part of a wider experiment, that comes in two (previously, eight, then four) "treatments".
 
-Throughout the platform (in IAT models, in the configuration files...), those treatments are named in the following fashion: **A1a**, **A1b**, **A2a**, **A2b**... The meaning of the naming is as follow:
-
-- First character (**A**1a — either **A** or **B**) sets the player's role in the Trust Game (with strategic method).
-
-- Following number (A**1**a — either **1** or **2**) determines the set of words used in IAT.
-
-- Last character (A1**a** — either **a** or **b**) used to determine a way of shuffling the IAT trials. **It is now deprecated** and the code base will be (or already is) updated accordingly.
-
-> ### Why is the last character deprecated?
->
-> Because Trustlab's IAT started with a weighted way to shuffle/configure trials, but it is now random and done on the fly. > This means whatever the order given as parameter to IAT.js, you'll get a randomization of the displayed result.
+Throughout the platform (in IAT models, in the configuration files...), those treatments are named in the following fashion: **A1**, **A2**, where **1** means the first version of the IAT, and **2** is the second.
 
 # Technical breakdown
 
@@ -52,7 +42,7 @@ IAT.js randomizes two things:
 IAT.js ensures in the process that:
 
 - **You get logical pairs of trials sets**, following one after the other (i.e. if you encounter "Trustworthy or Media" VS "Untrustworthy" it _will_ be followed by its opposite, "Trustworthy" VS "Untrustworthy or Media", not by another one).
-- **You always get "message screens" and test trials in order** ("Trustworthy VS Untrustworthy", "Component VS Incompetent", "Honest VS Dihonest") at the very beginning of the series of related tests. This means you'll always start the IAT with a bi-words screen (e.g. "Trustworthy VS Untrustworthy"), then have randomized series built with those words, then another bi-words, etc...
+- **You always get "message screens" and test trials in order** ("Trustworthy VS Untrustworthy", "Component VS Incompetent", "Honest VS Dishonest") at the very beginning of the series of related tests. This means you'll always start the IAT with a bi-words screen (e.g. "Trustworthy VS Untrustworthy"), then have randomized series built with those words, then another bi-words, etc...
 
 ### Storing and restoring data to the analysts
 
